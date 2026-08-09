@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para El Gran Amor De Mi Vida ✨💖</title>
+    <style>
+        :root {
+            --bg-deep: #08010a;
+            --rose-primary: #ff0055;
+            --rose-glow: #ff6699;
+            --gold-accent: #ffe600;
+            --glass-card: rgba(18, 5, 25, 0.85);
+            --border-glow: rgba(255, 0, 85, 0.55);
+            --card-radius: 26px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas de Partículas */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Contenedor Principal */
+        .wrapper {
+            max-width: 430px;
+            width: 100%;
+            background: var(--glass-card);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1.5px solid var(--border-glow);
+            border-radius: var(--card-radius);
+            padding: 24px 18px;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 0, 85, 0.35);
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Encabezado */
+        .header-tag {
+            display: inline-block;
+            background: rgba(255, 0, 85, 0.2);
+            border: 1px solid var(--rose-glow);
+            color: var(--rose-glow);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            box-shadow: 0 0 15px rgba(255, 102, 153, 0.3);
+        }
+
+        .hero-heart {
+            font-size: 4.5rem;
+            display: inline-block;
+            cursor: pointer;
+            filter: drop-shadow(0 0 30px var(--rose-primary));
+            animation: pulseHeart 1.4s infinite ease-in-out;
+            margin-bottom: 8px;
+        }
+
+        @keyframes pulseHeart {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, var(--rose-glow), var(--gold-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        p.sub {
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Sobre Interactivo Principal */
+        .envelope-box {
+            background: linear-gradient(145deg, rgba(255, 0, 85, 0.3), rgba(20, 5, 30, 0.9));
+            border: 1.5px dashed var(--rose-glow);
+            border-radius: 20px;
+            padding: 18px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(255, 0, 85, 0.25);
+        }
+
+        .envelope-box:active {
+            transform: scale(0.96);
+            background: rgba(255, 0, 85, 0.45);
+        }
+
+        .envelope-box .env-icon {
+            font-size: 2.6rem;
+            margin-bottom: 6px;
+        }
+
+        .envelope-box .env-text {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--gold-accent);
+            text-shadow: 0 0 10px rgba(255, 230, 0, 0.4);
+        }
+
+        /* Línea de Tiempo / Hitos */
+        .timeline-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .time-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .time-card:active {
+            transform: translateX(6px);
+            border-color: var(--rose-glow);
+            background: rgba(255, 0, 85, 0.25);
+        }
+
+        .time-card-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .time-card .badge {
+            font-size: 1.4rem;
+            background: rgba(0, 0, 0, 0.5);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1.5px solid var(--border-glow);
+            box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+        }
+
+        .time-card .info-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .time-card .info-sub {
+            font-size: 0.75rem;
+            color: #cbd5e1;
+        }
+
+        .time-card .arrow {
+            color: var(--rose-glow);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        /* Botón Sorpresa */
+        .btn-magic {
+            width: 100%;
+            background: linear-gradient(135deg, var(--rose-primary), #b3003b);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 25px rgba(255, 0, 85, 0.5);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn-magic:active {
+            transform: scale(0.95);
+        }
+
+        /* Reproductor Personalizado */
+        .custom-player {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1.5px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .song-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--gold-accent);
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 210px;
+        }
+
+        .btn-play {
+            background: var(--rose-primary);
+            border: none;
+            color: white;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 85, 0.6);
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose-glow), var(--gold-accent));
+            border-radius: 3px;
+        }
+
+        /* Modal Flotante Elegante con Imagen */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+            z-index: 100;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-body {
+            background: #14051d;
+            border: 1.5px solid var(--rose-primary);
+            border-radius: 26px;
+            padding: 22px 18px;
+            max-width: 390px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 60px rgba(255, 0, 85, 0.6);
+            transform: scale(0.85);
+            transition: transform 0.35s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .overlay.active .modal-body {
+            transform: scale(1);
+        }
+
+        .modal-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-tag {
+            color: var(--gold-accent);
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed rgba(255, 230, 0, 0.4);
+            padding-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 0.94rem;
+            line-height: 1.7;
+            color: #f8fafc;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .btn-modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid var(--rose-glow);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 102, 153, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="canvas-bg"></canvas>
+
+    <div class="wrapper">
+        <div class="header-tag">Nuestra Historia de Amor 📜💖</div>
+        <div class="hero-heart" onclick="triggerMainLetter()">💝</div>
+        <h1>4 Meses Amándote</h1>
+        <p class="sub">Toca el corazón latiendo o revive cada hermoso capítulo ✨</p>
+
+        <!-- Carta Principal -->
+        <div class="envelope-box" onclick="triggerMainLetter()">
+            <div class="env-icon">💌</div>
+            <div class="env-text">Toca para abrir la carta para mi Negrita hermosa</div>
+        </div>
+
+        <!-- Etapas de la Relación -->
+        <div class="timeline-section">
+            <div class="time-card" onclick="showStage(1)">
+                <div class="time-card-left">
+                    <div class="badge">🌸</div>
+                    <div>
+                        <div class="info-title">Mes 1: El Destino Nos Unió</div>
+                        <div class="info-sub">El día que mi mundo cambió para siempre</div>
+                    </div>
+                </div>
+                <div class="arrow">➔</div>
+            </div>
+
+            <div class="time-card" onclick="showStage(2)">
+                <div class="time-card-left">
+                    <div class="badge">🔥</div>
+                    <div>
+                        <div class="info-title">Mes 2: La Fuego y la Pasión</div>
+                        <div class="info-sub">Nuestros besos, miradas y abrazos</div>
+                    </div>
+                </div>
+                <div class="arrow">➔</div>
+            </div>
+
+            <div class="time-card" onclick="showStage(3)">
+                <div class="time-card-left">
+                    <div class="badge">🔒</div>
+                    <div>
+                        <div class="info-title">Mes 3: Mi Único Refugio</div>
+                        <div class="info-sub">Paz, complicidad y confianza total</div>
+                    </div>
+                </div>
+                <div class="arrow">➔</div>
+            </div>
+
+            <div class="time-card" onclick="showStage(4)">
+                <div class="time-card-left">
+                    <div class="badge">👑</div>
+                    <div>
+                        <div class="info-title">Mes 4: Para Toda La Vida</div>
+                        <div class="info-sub">Te elijo a ti hoy, mañana y siempre</div>
+                    </div>
+                </div>
+                <div class="arrow">➔</div>
+            </div>
+        </div>
+
+        <!-- Botón Interactivo de Promesas -->
+        <button class="btn-magic" onclick="showRandomPromise()">
+            <span>✨</span> Toca aquí para ver un secreto de mi alma
+        </button>
+
+        <!-- Reproductor de Música Personalizado -->
+        <div class="custom-player">
+            <div class="player-info">
+                <div style="text-align: left;">
+                    <div style="font-size: 0.68rem; color: var(--rose-glow); font-weight: 800; letter-spacing: 0.5px;">MELODIA CON MUCHO AMOR 🎵</div>
+                    <div class="song-title">Aprender A Quererte</div>
+                </div>
+                <button class="btn-play" id="play-btn" onclick="togglePlay()">▶</button>
+            </div>
+            <div class="progress-container" id="progress-container" onclick="setProgress(event)">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <audio id="bg-audio" loop>
+                <source src="Aprender A Quererte.mp3" type="audio/mp3">
+            </audio>
+        </div>
+    </div>
+
+    <!-- Ventana Flotante -->
+    <div class="overlay" id="overlay">
+        <div class="modal-body">
+            <img id="m-img" class="modal-img" src="" alt="Imagen Romántica">
+            <div class="modal-tag" id="m-title">Título</div>
+            <div class="modal-desc" id="m-desc">Contenido...</div>
+            <button class="btn-modal-close" onclick="closeOverlay()">Guardar en mi corazón 💖</button>
+        </div>
+    </div>
+
+    <script>
+        // Fondo interactivo: corazones flotantes y brillo estrellado
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.8 + 1;
+                this.speedY = Math.random() * 0.8 + 0.3;
+                this.opacity = Math.random() * 0.8 + 0.2;
+            }
+            update() {
+                this.y -= this.speedY;
+                if (this.y < 0) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 102, 153, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 75; i++) {
+            particles.push(new Particle());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        // Datos de las 4 Etapas con Imágenes de Amor de Unsplash
+        const stages = {
+            1: {
+                title: "Mes 1: El Destino Nos Unió 🌸",
+                img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80",
+                desc: "El mes en que aceptamos este amor y dejamos que nuestras almas se juntaran. Desde el primer momento en que tus ojos cruzaron con los míos, sentí un escalofrío hermoso. Mi mundo entero se ilumina solo con saber que existes y que eres mi novia."
+            },
+            2: {
+                title: "Mes 2: La Fuego y la Pasión 🔥",
+                img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80",
+                desc: "Cada abrazo tuyo se volvió mi refugio y cada beso una necesidad de todos los días. Descubrimos esa complicidad íntima y mágica donde sobran las palabras. Tenerte cerquita, sentir tu aliento y el latido de tu corazón me enloquece de amor."
+            },
+            3: {
+                title: "Mes 3: Mi Único Refugio 🔒",
+                img: "https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=600&q=80",
+                desc: "Te convertiste en mi paz, mi calma y mi mayor seguridad. En tus brazos no existe el estrés, el frío ni las dudas; solo la hermosa certeza de que encontré a la mujer de mi vida, la reina que cuida mi corazón tanto como yo adoro el suyo."
+            },
+            4: {
+                title: "Mes 4: Para Toda La Vida 👑",
+                img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80",
+                desc: "Llegamos a 4 meses de puro amor verdadero. Cada segundo a tu lado me confirma que eres la única mujer para mí. No hay nadie más en mi mente ni en mi alma. ¡Te elijo a ti hoy, mañana y por el resto de mi vida, mi Negrita preciosa!"
+            }
+        };
+
+        // Secretos con Imágenes
+        const secrets = [
+            {
+                msg: "Me fascina la forma única en que me miras; tus ojos son el paisaje más hermoso que he contemplado jamás. 💖",
+                img: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                msg: "No hay un solo día en que no le dé gracias al cielo por cruzar nuestras vidas. Eres mi mayor bendición, mi Negrita. ✨",
+                img: "https://images.unsplash.com/photo-1474552284527-31a868991204?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                msg: "Tu risa es mi canción favorita en el mundo entero; basta escucharte para que cualquier día gris se llene de sol. 🎶",
+                img: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                msg: "Lo que siento por ti es más profundo que cualquier palabra: es una devoción pura y eterna en mi corazón. 🔒",
+                img: "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                msg: "Cada beso que me das me eriza la piel como si fuera el primero. Tienes la magia de enamorarme a diario. 💋",
+                img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        const overlay = document.getElementById('overlay');
+        const mTitle = document.getElementById('m-title');
+        const mDesc = document.getElementById('m-desc');
+        const mImg = document.getElementById('m-img');
+
+        function showStage(num) {
+            mTitle.innerText = stages[num].title;
+            mDesc.innerText = stages[num].desc;
+            mImg.src = stages[num].img;
+            overlay.classList.add('active');
+            dropHearts(15);
+            if (navigator.vibrate) navigator.vibrate(30);
+        }
+
+        function triggerMainLetter() {
+            mTitle.innerText = "¡Felices 4 Meses, Mi Negrita Hermosa! 😍💖";
+            mImg.src = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80";
+            mDesc.innerHTML = "Quiero que esto quede grabado a fuego en tu alma: <strong>tú eres la única mujer en mi vida y no existe absolutamente nadie más para mí.</strong><br><br>Me hace el hombre más dichoso del universo llamarte mi novia, contemplar tu hermosura, besar tus labios y disfrutar de esta complicidad tan bella que construimos día a día.<br><br>Gracias por regalarme cuatro meses llenos de amor puro, miradas que lo dicen todo y recuerdos inolvidables. Te cuido como a mi tesoro más sagrado y te elijo a ti hoy, mañana y por siempre. ¡Te amo con todo mi ser, mi Negrita hermosa! ✨👑🌹";
+            overlay.classList.add('active');
+            dropHearts(30);
+            if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+        }
+
+        function showRandomPromise() {
+            const randomObj = secrets[Math.floor(Math.random() * secrets.length)];
+            mTitle.innerText = "Un Secreto de Mi Corazón 💌";
+            mDesc.innerText = randomObj.msg;
+            mImg.src = randomObj.img;
+            overlay.classList.add('active');
+            dropHearts(12);
+            if (navigator.vibrate) navigator.vibrate(25);
+        }
+
+        function closeOverlay() {
+            overlay.classList.remove('active');
+        }
+
+        // Lluvia visual de elementos románticos cayendo
+        function dropHearts(count) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.style.position = 'fixed';
+                    el.style.top = '-20px';
+                    el.style.left = Math.random() * 90 + 5 + 'vw';
+                    el.style.fontSize = (Math.random() * 1.3 + 0.9) + 'rem';
+                    el.style.pointerEvents = 'none';
+                    el.style.zIndex = '101';
+                    el.style.transition = 'transform 2.5s linear, opacity 2.5s linear';
+                    el.innerText = ['💖', '✨', '🌹', '💋', '👑', '💘'][Math.floor(Math.random() * 6)];
+                    
+                    document.body.appendChild(el);
+                    
+                    setTimeout(() => {
+                        el.style.transform = `translateY(105vh) rotate(${Math.random() * 360}deg)`;
+                        el.style.opacity = '0';
+                    }, 20);
+
+                    setTimeout(() => el.remove(), 2600);
+                }, i * 60);
+            }
+        }
+
+        // Reproductor de Música
+        const audio = document.getElementById('bg-audio');
+        const playBtn = document.getElementById('play-btn');
+        const progressBar = document.getElementById('progress-bar');
+
+        function togglePlay() {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerText = '❚❚';
+            } else {
+                audio.pause();
+                playBtn.innerText = '▶';
+            }
+        }
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const pct = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = pct + '%';
+            }
+        });
+
+        function setProgress(e) {
+            const container = document.getElementById('progress-container');
+            const width = container.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            if (duration) {
+                audio.currentTime = (clickX / width) * duration;
+            }
+        }
+
+        // Auto-play seguro con el primer toque en pantalla
+        const startAudioOnInteraction = () => {
+            if (audio.paused) {
+                audio.play().then(() => {
+                    playBtn.innerText = '❚❚';
+                }).catch(() => {});
+            }
+            window.removeEventListener('touchstart', startAudioOnInteraction);
+            window.removeEventListener('click', startAudioOnInteraction);
+        };
+
+        window.addEventListener('touchstart', startAudioOnInteraction);
+        window.addEventListener('click', startAudioOnInteraction);
+    </script>
+</body>
+</html>
